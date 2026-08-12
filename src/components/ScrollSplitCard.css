@@ -22,14 +22,14 @@
 }
 
 /* Contenedor de las 3 tarjetas: pegadas arriba, justo bajo la barra de
-   navegación fija (76px) para que nunca queden ocultas al fijarse el viewport */
+   navegación fija (var(--nav-h)) para que nunca queden ocultas al fijarse el viewport */
 .ssc-cards {
   position: relative;
   display: flex;
   height: 460px;
   width: 100%;
   max-width: 896px;
-  margin-top: 76px;
+  margin-top: var(--nav-h);
   padding: 0 1rem;
 }
 
@@ -81,6 +81,23 @@
   background-repeat: repeat;
 }
 
+/* Imagen superior de cada tarjeta: ocupa todo el espacio sobre el h3 */
+.ssc-back-media {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: -2rem -2rem 1.5rem;
+  background-size: cover;
+  background-position: center;
+}
+.ssc-back-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.25));
+  pointer-events: none;
+}
+
 .ssc-back-icon {
   position: relative;
   z-index: 10;
@@ -123,7 +140,7 @@
   font-size: clamp(1.35rem, 3.2vw, 1.9rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: #e11d48;
 }
 
 /* Variante estática (prefers-reduced-motion) */
@@ -171,12 +188,19 @@
     height: auto;
     min-height: 200px;
   }
+  .ssc-static-cards .ssc-back-media {
+    flex: none;
+    height: 140px;
+  }
   .ssc-cards {
     height: 350px;
     padding: 0 0.75rem;
   }
   .ssc-back {
     padding: 1.1rem;
+  }
+  .ssc-back-media {
+    margin: -1.1rem -1.1rem 1.1rem;
   }
   .ssc-back-icon svg {
     width: 22px;

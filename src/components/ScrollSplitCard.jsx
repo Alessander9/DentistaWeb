@@ -74,6 +74,12 @@ export default function ScrollSplitCard({
               style={{ backgroundColor: card.bgColor, color: card.textColor, borderRadius: '16px' }}
             >
               <div className="ssc-noise" style={{ backgroundImage: `url("${NOISE_URI}")` }} />
+              {card.image && (
+                <div
+                  className="ssc-back-media"
+                  style={{ backgroundImage: `url(${card.image})` }}
+                />
+              )}
               <div className="ssc-back-icon">{card.icon}</div>
               <h3>{card.title}</h3>
               <p>{card.description}</p>
@@ -132,6 +138,12 @@ export default function ScrollSplitCard({
                 }}
               >
                 <div className="ssc-noise" style={{ backgroundImage: `url("${NOISE_URI}")` }} />
+                {card.image && (
+                  <div
+                    className="ssc-back-media"
+                    style={{ backgroundImage: `url(${card.image})` }}
+                  />
+                )}
                 <div className="ssc-back-icon">{card.icon}</div>
                 <h3>{card.title}</h3>
                 <p>{card.description}</p>

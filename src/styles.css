@@ -23,7 +23,7 @@
   --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --container: 1140px;
-  --nav-h: 76px;
+  --nav-h: 60px;
 }
 
 * {
@@ -104,7 +104,7 @@ section[id] {
 }
 
 .section {
-  padding: 6.5rem 0;
+  padding: 50px 0;
 }
 
 .section-soft {
@@ -113,18 +113,17 @@ section[id] {
 
 /* Home: secciones más compactas entre sí (6.5rem → 4.5rem por lado) */
 .home .section {
-  padding: 4.5rem 0;
+  padding: 50px 0;
 }
 
 /* Servicios arranca justo después del efecto scroll: menos aire en la parte superior */
 .home #servicios {
-  padding-top: 1rem;
-  padding-bottom: 2rem;
+  padding: 50px 0;
 }
 
 /* Equipo arranca justo después del botón de Servicios: menos aire arriba */
 .home #equipo {
-  padding-top: 0.5rem;
+  padding: 50px 0;
 }
 
 /* ---------- Texto & encabezados ---------- */
@@ -291,12 +290,12 @@ section[id] {
 
 .reveal {
   opacity: 0;
-  transform: translateY(28px) scale(0.98);
-  filter: blur(8px);
+  transform: translateY(16px) scale(0.99);
+  filter: blur(4px);
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-visible {
@@ -324,7 +323,6 @@ section[id] {
   .eyebrow::after,
   .gradient-text,
   .contact-media-badge,
-  .detail-hero-icon,
   .detail-float-chip,
    .marquee-track,
    .testimonials-marquee-track {
@@ -335,6 +333,19 @@ section[id] {
   }
   .service-card:hover .service-icon {
     animation: none;
+  }
+  .service-card.service-card-tech,
+  .service-card.service-card-tech:hover {
+    transform: none;
+  }
+  .service-card-tech::after {
+    animation: none;
+  }
+  .service-card-tech:hover .service-card-photo {
+    transform: none;
+  }
+  .service-card-glow {
+    display: none;
   }
   .whatsapp-float::before {
     display: none;
@@ -669,11 +680,183 @@ section[id] {
   to { transform: translateX(-50%); }
 }
 
+/* ---------- Testimonios: video de fondo ---------- */
+.testimonials-section {
+  padding: 50px 0;
+  background: linear-gradient(180deg, #d8f0fd 0%, #ffffff 60%, #ffffff 100%);
+}
+
+/* El container adopta la proporción nativa del video (16:9) para que se vea
+   completo, ocupando todo su tamaño, sin deformarse */
+.testimonials-container {
+  position: relative;
+  overflow: hidden;
+  width: min(1180px, 100% - 2rem);
+  margin-inline: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 32px;
+  box-shadow: var(--shadow-lg);
+  isolation: isolate;
+}
+
+.testimonials-video-bg {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -175px;
+  z-index: 0;
+  width: calc(100% + 350px);
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Velo suave para que el texto y las tarjetas se lean sobre el video */
+.testimonials-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(255, 255, 255, 0.34) 40%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  pointer-events: none;
+}
+
+/* Contenido por encima del video */
+.testimonials-container .section-head,
+.testimonials-container .testimonials-marquee {
+  position: relative;
+  z-index: 2;
+}
+
+/* Título comprimido para caber dentro del marco del video */
+.testimonials-container .section-head {
+  max-width: 640px;
+  margin: 0 auto 1rem;
+  padding-top: 2rem;
+}
+
+.testimonials-container .eyebrow {
+  font-size: 0.66rem;
+  padding: 0.28rem 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.testimonials-container .section-title {
+  font-size: clamp(1.15rem, 2.6vw, 1.9rem);
+  margin-bottom: 0.4rem;
+}
+
+.testimonials-container .section-sub {
+  font-size: 0.82rem;
+}
+
+/* Cards y marquee comprimidos */
+.testimonials-container .testimonials-marquee {
+  gap: 0.6rem;
+  padding: 0 0 1rem;
+}
+
+.testimonials-container .testimonials-marquee-track {
+  gap: 0.7rem;
+}
+
+.testimonials-container .testimonial-card {
+  width: min(300px, 42vw);
+  min-height: 148px;
+  padding: 0.8rem 0.95rem;
+  border-radius: 16px;
+}
+
+.testimonials-container .testimonial-quote {
+  width: 20px;
+  height: 20px;
+}
+
+.testimonials-container .testimonial-verified {
+  font-size: 0.55rem;
+  padding: 0.24rem 0.42rem;
+}
+
+.testimonials-container .testimonial-card .stars svg {
+  width: 12px;
+  height: 12px;
+}
+
+.testimonials-container .testimonial-text {
+  margin: 0.4rem 0 0.55rem;
+  font-size: 0.67rem;
+  line-height: 1.45;
+}
+
+.testimonials-container .testimonial-author {
+  gap: 0.45rem;
+}
+
+.testimonials-container .testimonial-author img {
+  width: 30px;
+  height: 30px;
+}
+
+.testimonials-container .testimonial-author strong {
+  font-size: 0.7rem;
+}
+
+.testimonials-container .testimonial-author div span {
+  margin-top: 0.1rem;
+  font-size: 0.58rem;
+}
+
+.testimonials-container .testimonial-initials {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 0.56rem !important;
+}
+
+/* En pantallas chicas el marco pasa a vertical: el video se recorta (cover) sin deformarse */
+@media (max-width: 768px) {
+  .testimonials-container {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 24px;
+  }
+  .testimonials-container .section-head {
+    padding-top: 1.4rem;
+    margin-bottom: 0.7rem;
+  }
+  .testimonials-container .section-title {
+    font-size: clamp(1.1rem, 5vw, 1.5rem);
+  }
+  .testimonials-container .section-sub {
+    font-size: 0.74rem;
+  }
+  .testimonials-container .testimonials-marquee {
+    gap: 0.5rem;
+    padding: 0 0.5rem 0.8rem;
+  }
+  .testimonials-container .testimonial-card {
+    width: min(240px, 56vw);
+    min-height: 126px;
+    padding: 0.65rem 0.75rem;
+  }
+  .testimonials-container .testimonial-text {
+    font-size: 0.62rem;
+  }
+  .testimonials-container .testimonial-author img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
 /* ---------- Hero ---------- */
 
 .hero {
   position: relative;
-  padding: 4.5rem 0 0;
+  padding: 0;
   background:
     radial-gradient(700px 420px at 85% 8%, rgba(6, 182, 212, 0.12), transparent 60%),
     radial-gradient(600px 420px at 5% 30%, rgba(122, 184, 229, 0.12), transparent 60%),
@@ -1870,8 +2053,8 @@ select.input {
   overflow: hidden;
   background: radial-gradient(circle at 82% 0, rgba(122, 184, 229, 0.24), transparent 30%), #071b20;
   color: #cbd5e1;
-  margin-top: 4rem;
-  padding-top: 1.5rem;
+  margin-top: 3rem;
+  padding-top: 1.25rem;
 }
 
 .footer::before {
@@ -1891,8 +2074,8 @@ select.input {
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  padding: 2rem 2.2rem;
-  margin-bottom: 4rem;
+  padding: 1.6rem 2.2rem;
+  margin-bottom: 2.5rem;
   border: 1px solid rgba(94, 234, 212, 0.22);
   border-radius: 24px;
   background: linear-gradient(110deg, rgba(122, 184, 229, 0.2), rgba(255, 255, 255, 0.04));
@@ -1931,8 +2114,8 @@ select.input {
 .footer-grid {
   display: grid;
   grid-template-columns: 1.35fr 0.8fr 1.1fr 1fr;
-  gap: 3rem;
-  padding-bottom: 3rem;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
 }
 
 .brand-footer {
@@ -2012,7 +2195,7 @@ select.input {
 
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 1.4rem 0;
+  padding: 1.1rem 0;
 }
 
 .footer-bottom-inner {
@@ -2158,17 +2341,17 @@ select.input {
 
 @media (max-width: 768px) {
   .section {
-    padding: 4.5rem 0;
+    padding: 50px 0;
   }
 
   .home .section {
-    padding: 3.5rem 0;
+    padding: 50px 0;
   }
 
   .footer-cta {
     align-items: flex-start;
     flex-direction: column;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
   }
 
   .footer-cta-button { width: 100%; justify-content: center; }
@@ -2221,7 +2404,7 @@ select.input {
   }
 
   .hero {
-    padding-top: 2.5rem;
+    padding-top: 0;
   }
 
   .hero-actions .btn {
@@ -2344,7 +2527,7 @@ select.input {
 
 .page-hero {
   position: relative;
-  padding: 4.5rem 0 4rem;
+  padding: 0 0 4rem;
   background:
     radial-gradient(700px 420px at 90% 0%, rgba(6, 182, 212, 0.12), transparent 60%),
     radial-gradient(600px 420px at 0% 40%, rgba(122, 184, 229, 0.1), transparent 60%),
@@ -2466,6 +2649,113 @@ select.input {
   transition: transform 0.25s ease;
 }
 
+/* ---------- Servicios: tarjetas tecnológicas ----------
+   Cada tarjeta del grid gana: rejilla técnica de fondo, foco de luz
+   que sigue al cursor, inclinación 3D y borde holográfico giratorio */
+
+.service-card-tech {
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(0);
+  background:
+    linear-gradient(rgba(122, 184, 229, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(122, 184, 229, 0.055) 1px, transparent 1px),
+    var(--bg);
+  background-size: 26px 26px, 26px 26px, auto;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.service-card-tech:hover {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
+  box-shadow:
+    0 26px 54px -16px rgba(28, 82, 124, 0.38),
+    0 0 0 1px rgba(122, 184, 229, 0.28);
+}
+
+/* Contenido por encima de las capas decorativas */
+.service-card-tech > *:not(.service-card-glow):not(.service-card-photo) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Imagen del servicio: aparece en hover como fondo de la tarjeta */
+.service-card-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.45s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  background-size: cover;
+  background-position: center;
+}
+
+.service-card-tech:hover .service-card-photo {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* El foco de luz queda por encima de la foto */
+.service-card-glow {
+  z-index: 1;
+}
+
+/* Foco de luz que sigue al cursor */
+.service-card-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(122, 184, 229, 0.2),
+    rgba(122, 184, 229, 0.06) 45%,
+    transparent 70%
+  );
+}
+
+.service-card-tech:hover .service-card-glow {
+  opacity: 1;
+}
+
+/* Borde holográfico giratorio (reutiliza @property --angle y spin-border del hero) */
+.service-card-tech::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    transparent 0deg,
+    var(--primary) 55deg,
+    #9ecbf5 110deg,
+    transparent 170deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: spin-border 5s linear infinite;
+  pointer-events: none;
+}
+
+.service-card-tech:hover::after {
+  opacity: 1;
+}
+
 .services-more {
   display: flex;
   justify-content: center;
@@ -2515,18 +2805,24 @@ select.input {
 
 /* ============ Detalle de servicio ============ */
 
-.detail-hero {
-  position: relative;
-  padding: 3rem 0 4rem;
-  overflow: hidden;
+/* Variante 'detail' del PageHero: conserva su fondo y la rejilla decorativa */
+.page-hero--detail {
+  padding: 0 0 4rem;
   background:
     radial-gradient(760px 460px at 88% 12%, rgba(6, 182, 212, 0.14), transparent 62%),
     radial-gradient(560px 400px at 6% 30%, rgba(122, 184, 229, 0.14), transparent 60%),
     linear-gradient(180deg, #f4fdfb 0%, var(--bg) 100%);
 }
 
+/* Título del hero de detalle: escala con el viewport para que el título más
+   largo ("Ortodoncia & alineadores") siempre quepa en una sola línea y su
+   hero no quede más alto que el de los demás servicios. */
+.page-hero--detail .page-hero-title {
+  font-size: clamp(2.1rem, 3.6vw, 2.75rem);
+}
+
 /* Rejilla sutil decorativa */
-.detail-hero::before {
+.page-hero--detail::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -2545,26 +2841,6 @@ select.input {
   grid-template-columns: 1.08fr 0.92fr;
   gap: clamp(2.5rem, 5vw, 4.5rem);
   align-items: center;
-}
-
-.detail-hero-icon {
-  width: 66px;
-  height: 66px;
-  border-radius: 20px;
-  margin-bottom: 1.4rem;
-  box-shadow: 0 12px 26px rgba(122, 184, 229, 0.22);
-  animation: detail-icon-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes detail-icon-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.85);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .detail-meta {
@@ -2628,9 +2904,12 @@ select.input {
   background: var(--border);
 }
 
-/* Visual del hero: foto con marco y chips flotantes */
+/* Visual del hero: foto con marco y chips flotantes.
+   Se estira para ocupar la misma altura que la columna de contenido
+   (la foto se posiciona de forma absoluta para no alterar la altura de la fila). */
 .detail-hero-visual {
   position: relative;
+  align-self: stretch;
 }
 
 .detail-hero-visual::before {
@@ -2650,11 +2929,11 @@ select.input {
 }
 
 .detail-hero-photo {
-  position: relative;
+  position: absolute;
+  inset: 0;
   border-radius: 30px;
   overflow: hidden;
   box-shadow: var(--shadow-md);
-  aspect-ratio: 4 / 4.4;
   border: 6px solid rgba(255, 255, 255, 0.75);
   transform: rotate(1.5deg);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -2972,6 +3251,14 @@ select.input {
     max-width: 460px;
     margin-inline: auto;
     width: 100%;
+    align-self: auto;
+  }
+
+  /* En móvil la foto vuelve al flujo normal con su proporción */
+  .detail-hero-photo {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 4 / 5.4;
   }
 
   .detail-layout {
@@ -3055,17 +3342,17 @@ select.input {
 
 @media (max-width: 768px) {
   .section {
-    padding: 4.5rem 0;
+    padding: 50px 0;
   }
 
   .home .section {
-    padding: 3.5rem 0;
+    padding: 50px 0;
   }
 
   .footer-cta {
     align-items: flex-start;
     flex-direction: column;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
   }
 
   .footer-cta-button { width: 100%; justify-content: center; }
@@ -3118,7 +3405,7 @@ select.input {
   }
 
   .hero {
-    padding-top: 2.5rem;
+    padding-top: 0;
   }
 
   .hero-actions .btn {

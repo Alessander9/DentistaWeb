@@ -8,6 +8,8 @@ const cards = [
     title: 'Tecnología 3D de punta',
     description:
       'Escáner intraoral, tomografías y planificación digital para diagnósticos precisos y tratamientos a la medida de tu boca.',
+    image:
+      'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=900&q=80',
     bgColor: '#eaf3fb',
     textColor: '#1c527c',
   },
@@ -16,6 +18,8 @@ const cards = [
     title: 'Especialistas certificados',
     description:
       'Cada área de tu salud bucal está a cargo de un odontólogo dedicado, cercano y en constante formación.',
+    image:
+      'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=80',
     bgColor: '#0d9488',
     textColor: '#ffffff',
   },
@@ -24,6 +28,8 @@ const cards = [
     title: 'Atención sin dolor',
     description:
       'Anestesia computarizada, técnicas suaves y un trato humano que convierten cada visita en una experiencia tranquila.',
+    image:
+      'https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=900&q=80',
     bgColor: '#0f172a',
     textColor: '#ffffff',
   },

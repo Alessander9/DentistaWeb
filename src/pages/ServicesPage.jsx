@@ -2,33 +2,40 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, CalendarCheck } from 'lucide-react'
 import { services, stats } from '../data'
 import Reveal from '../components/Reveal'
+import PageHero from '../components/PageHero'
 import serviceIcons from '../components/serviceIcons'
 import AnimatedCounter from '../components/AnimatedCounter'
+
+// Efectos tecnológicos por tarjeta: foco de luz que sigue al cursor e inclinación 3D
+const handleCardMove = (e) => {
+  const card = e.currentTarget
+  const r = card.getBoundingClientRect()
+  const px = (e.clientX - r.left) / r.width - 0.5
+  const py = (e.clientY - r.top) / r.height - 0.5
+  card.style.setProperty('--mx', `${e.clientX - r.left}px`)
+  card.style.setProperty('--my', `${e.clientY - r.top}px`)
+  card.style.setProperty('--rx', `${(-py * 5).toFixed(2)}deg`)
+  card.style.setProperty('--ry', `${(px * 5).toFixed(2)}deg`)
+}
+
+const handleCardLeave = (e) => {
+  e.currentTarget.style.setProperty('--rx', '0deg')
+  e.currentTarget.style.setProperty('--ry', '0deg')
+}
 
 export default function ServicesPage() {
   return (
     <>
-      <section className="page-hero">
-        <div className="hero-blob hero-blob-1" />
-        <div className="container page-hero-inner">
-          <Reveal>
-            <nav className="breadcrumb" aria-label="Ruta de navegación">
-              <Link to="/">Inicio</Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">Servicios</span>
-            </nav>
-            <span className="eyebrow">Tratamientos completos</span>
-            <h1 className="page-hero-title">
-              Servicios dentales <span className="gradient-text">para toda la familia</span>
-            </h1>
-            <p className="page-hero-sub">
-              Desde la prevención hasta la cirugía más compleja, cada tratamiento es planificado con
-              tecnología 3D y ejecutado por especialistas certificados. Elige un servicio para ver
-              sus detalles, beneficios y proceso paso a paso.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHero
+        breadcrumb={[{ label: 'Inicio', to: '/' }, { label: 'Servicios' }]}
+        eyebrow="Tratamientos completos"
+        title={
+          <>
+            Servicios dentales <span className="gradient-text">para toda la familia</span>
+          </>
+        }
+        subtitle="Desde la prevención hasta la cirugía más compleja, cada tratamiento es planificado con tecnología 3D y ejecutado por especialistas certificados. Elige un servicio para ver sus detalles, beneficios y proceso paso a paso."
+      />
 
       <section className="section">
         <div className="container">
@@ -37,7 +44,20 @@ export default function ServicesPage() {
               const Icon = serviceIcons[service.icon] || serviceIcons.Sparkles
               return (
                 <Reveal key={service.slug} delay={(i % 3) * 90}>
-                  <Link to={`/servicios/${service.slug}`} className="service-card service-card-link">
+                  <Link
+                    to={`/servicios/${service.slug}`}
+                    className="service-card service-card-link service-card-tech"
+                    onMouseMove={handleCardMove}
+                    onMouseLeave={handleCardLeave}
+                  >
+                    <span className="service-card-glow" aria-hidden="true" />
+                    <div
+                      className="service-card-photo"
+                      style={{
+                        backgroundImage: `linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.72) 55%, rgba(255,255,255,0.9) 100%), url(${service.photo})`,
+                      }}
+                      aria-hidden="true"
+                    />
                     <div className="service-card-top">
                       <span
                         className="service-icon"

@@ -1,13 +1,26 @@
 import { BadgeCheck, Quote, Star } from 'lucide-react'
-import { testimonials } from '../data'
+import { heroPhoto, testimonials } from '../data'
 import Reveal from './Reveal'
 
 export default function Testimonials() {
   const rows = [testimonials, [...testimonials].reverse()]
 
   return (
-    <section id="opiniones" className="section">
-      <div className="container">
+    <section id="opiniones" className="section testimonials-section">
+      <div className="container testimonials-container">
+        <video
+          className="testimonials-video-bg"
+          src="/diente.mp4"
+          poster={heroPhoto}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          tabIndex="-1"
+        />
+        <div className="testimonials-veil" aria-hidden="true" />
         <Reveal className="section-head">
           <span className="eyebrow">Opiniones reales</span>
           <h2 className="section-title">

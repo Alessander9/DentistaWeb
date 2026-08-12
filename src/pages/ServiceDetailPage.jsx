@@ -11,8 +11,8 @@ import {
 } from 'lucide-react'
 import { brand, getServiceBySlug, services } from '../data'
 import Reveal from '../components/Reveal'
+import PageHero from '../components/PageHero'
 import FaqAccordion from '../components/FaqAccordion'
-import serviceIcons from '../components/serviceIcons'
 
 export default function ServiceDetailPage() {
   const { slug } = useParams()
@@ -20,46 +20,33 @@ export default function ServiceDetailPage() {
 
   if (!service) {
     return (
-      <section className="page-hero not-found">
-        <div className="container page-hero-inner">
-          <h1 className="page-hero-title">Servicio no encontrado</h1>
-          <p className="page-hero-sub">
-            El servicio que buscas no existe o ya no está disponible.
-          </p>
-          <Link to="/servicios" className="btn btn-primary btn-lg">
-            Ver todos los servicios
-          </Link>
-        </div>
-      </section>
+      <PageHero
+        className="not-found"
+        title="Servicio no encontrado"
+        subtitle="El servicio que buscas no existe o ya no está disponible."
+      >
+        <Link to="/servicios" className="btn btn-primary btn-lg">
+          Ver todos los servicios
+        </Link>
+      </PageHero>
     )
   }
 
-  const Icon = serviceIcons[service.icon] || serviceIcons.Sparkles
   const otherServices = services.filter((s) => s.slug !== service.slug).slice(0, 3)
 
   return (
     <>
       {/* Hero del tratamiento */}
-      <section className="detail-hero">
-        <div className="hero-blob hero-blob-2" />
-        <div className="container">
-          <Reveal>
-            <nav className="breadcrumb" aria-label="Ruta de navegación">
-              <Link to="/">Inicio</Link>
-              <span aria-hidden="true">/</span>
-              <Link to="/servicios">Servicios</Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page">{service.title}</span>
-            </nav>
-
-            <div className="detail-hero-grid">
-              <div>
-                <span
-                  className="service-icon detail-hero-icon"
-                  style={{ color: service.color, backgroundColor: `${service.color}1a` }}
-                >
-                  <Icon size={30} aria-hidden="true" />
-                </span>
+      <PageHero
+        variant="detail"
+        breadcrumb={[
+          { label: 'Inicio', to: '/' },
+          { label: 'Servicios', to: '/servicios' },
+          { label: service.title },
+        ]}
+      >
+        <div className="detail-hero-grid">
+              <div style={{ alignSelf: 'start' }}>
                 <h1 className="page-hero-title">{service.title}</h1>
                 <p className="page-hero-sub">{service.longDescription}</p>
                 <div className="detail-meta">
@@ -110,10 +97,8 @@ export default function ServiceDetailPage() {
                   <HeartHandshake size={15} aria-hidden="true" /> Atención sin dolor
                 </span>
               </div>
-            </div>
-          </Reveal>
         </div>
-      </section>
+      </PageHero>
 
       {/* Beneficios · Proceso · FAQ */}
       <section className="section">

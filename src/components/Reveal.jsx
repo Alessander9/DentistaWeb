@@ -15,6 +15,9 @@ export default function Reveal({ children, delay = 0, className = '' }) {
       setVisible(true)
       return
     }
+    // Se dispara un poco antes de que el elemento entre al viewport (15% de la
+    // altura de pantalla por debajo) para que el contenido ya esté apareciendo
+    // cuando el usuario llega a él, en vez de esperar a que esté 12% visible.
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -22,7 +25,7 @@ export default function Reveal({ children, delay = 0, className = '' }) {
           observer.disconnect()
         }
       },
-      { threshold: 0.12 },
+      { rootMargin: '0px 0px 15% 0px', threshold: 0 },
     )
     observer.observe(el)
     return () => observer.disconnect()
